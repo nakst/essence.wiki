@@ -1,4 +1,4 @@
-# Operating System
+# **Essence** - My Operating System
 
 ## The Plan
 
@@ -13,7 +13,3 @@ First you need to make a GCC cross compiler. Make sure you have all the normal d
 Next, download this project's source, and in the source folder create a new file called `drive`. I currently use a 64MB file. Set it as a loop device on `/dev/loop0`. Then you can format it with an MBR using `fdisk`. Make one partition spanning the whole drive. Format the partition with `mkfs.ext2`, then detach the loop device.
 
 You should now be able to run the `build.sh` file to build the operating system, although I recommend performing each command manually the first time to make sure that everything is working. You can then use the drive in an emulator such as Qemu.
-
-## The Name
-
-I think I might call the operating system **Essence**, but I'm not sure yet.
