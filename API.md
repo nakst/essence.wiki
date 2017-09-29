@@ -47,6 +47,11 @@ Acquire a mutex created with `OSCreateMutex`. If the mutex has already been acqu
 
 Release a mutex created with `OSCreateMutex`. If a thread is waiting to acquire the mutex, it will be unblocked. If the mutex is not acquired, or was acquired by a different thread, the procedure will return with an error. 
 
+### OSCloseHandle
+`OSError OSCloseHandle(OSHandle handle)`
+
+Close a handle to a kernel object, and destroy it if all handles to it have been closed. This procedure currently only works with mutexes; to destroy a mutex, use this procedure.
+
 ## Graphics
 
 ### OSCreateSurface
