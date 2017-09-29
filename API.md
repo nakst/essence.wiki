@@ -1,8 +1,6 @@
 # API
 
-**Warning #1: This API is still very much in development and will change a lot.**
-
-**Warning #2: As the API will change a lot, I'll inevitably forget to update this page.**
+**Warning: This API is still very much in development and will change a lot. Don't expect this page to be correct, or stay correct.**
 
 ## Building
 To make a program for the operating system, you'll first want to setup a compile script as shown in compile.sh for the test program. You'll need to link with the `libos.a` library (this will eventually become a dynamically linked library). In the source file you are compiling, include the header `api/os.h`.
@@ -33,6 +31,21 @@ Free a block of memory allocated with `OSAllocate`. Returns with an error if the
 `OSError OSCreateProcess(const char *executablePath, size_t executablePathLength, OSProcessInformation *information, void *argument)`
 
 Create a new process from the executable at the specified path. The argument can be accessed by the process with `OSGetCreationArgument`. `information` will be filled with the `handle` to the process and the process `pid`. This will currently not return an error if the process creation fails.
+
+### OSCreateMutex
+`OSHandle OSCreateMutex()`
+
+Create a mutex. Use `OSAcquireMutex` and `OSReleaseMutex` to manage the mutex's state.
+
+### OSAcquireMutex
+`OSError OSAcquireMutex(OSHandle handle)`
+
+Acquire a mutex created with `OSCreateMutex`. If the mutex has already been acquired, then the thread will block until it can acquire it. If the thread has already acquired this mutex, it will return with an error. Release the mutex with `OSReleaseMutex`.
+
+### OSReleaseMutex
+`OSError OSReleaseMutex(OSHandle handle)`
+
+Release a mutex created with `OSCreateMutex`. If a thread is waiting to acquire the mutex, it will be unblocked. If the mutex is not acquired, or was acquired by a different thread, the procedure will return with an error. 
 
 ## Graphics
 
