@@ -17,20 +17,16 @@ Most functions return OSError. If this value is OS_SUCCESS, the function succeed
 
 Format and print a message. Formats according to the rules described in the `OSFormatString` section.
 
-### OSAllocate
-`void *OSAllocate(size_t size)`
-
-Allocate a block of memory with the specified size. Returns NULL if the memory could not be allocated. `size` will be rounded up to the nearest page, and the return value will be on a page boundary.
-
-### OSFree
-`OSError OSFree(void *address)`
-
-Free a block of memory allocated with `OSAllocate`. Returns with an error if the block could not be found.
-
 ### OSCreateProcess
 `OSError OSCreateProcess(const char *executablePath, size_t executablePathLength, OSProcessInformation *information, void *argument)`
 
 Create a new process from the executable at the specified path. The argument can be accessed by the process with `OSGetCreationArgument`. `information` will be filled with the `handle` to the process and the process `pid`. This will currently not return an error if the process creation fails.
+
+### OSCreateThread
+`OSError OSCreateThread(OSThreadEntryFunction entryFunction, OSThreadInformation *information, void *argument)`
+
+### OSTerminateThread
+`OSError OSTerminateThread(OSHandle thread)`
 
 ### OSCreateMutex
 `OSHandle OSCreateMutex()`
@@ -51,6 +47,27 @@ Release a mutex created with `OSCreateMutex`. If a thread is waiting to acquire 
 `OSError OSCloseHandle(OSHandle handle)`
 
 Close a handle to a kernel object, and destroy it if all handles to it have been closed. This procedure currently only works with mutexes; to destroy a mutex, use this procedure.
+
+## Memory
+
+### OSAllocate
+`void *OSAllocate(size_t size)`
+
+Allocate a block of memory with the specified size. Returns NULL if the memory could not be allocated. `size` will be rounded up to the nearest page, and the return value will be on a page boundary.
+
+### OSFree
+`OSError OSFree(void *address)`
+
+Free a block of memory allocated with `OSAllocate`. Returns with an error if the block could not be found.
+
+### OSCreateSharedMemory
+`OSHandle OSCreateSharedMemory(size_t size)`
+
+### OSShareMemory
+`OSHandle OSShareMemory(OSHandle sharedMemoryRegion, OSHandle targetProcess, bool readOnly`
+
+### OSMapSharedMemory
+`void *OSMapSharedMemory(OSHandle sharedMemoryRegion, uintptr_t offset, size_t)`
 
 ## Graphics
 
@@ -99,14 +116,26 @@ Block the thread until a message is sent to your process, or the timeout is reac
 ## Windows
 
 ### OSCreateWindow
-`OSError OSCreateWindow(OSWindow *window, size_t width, size_t height)`
+`OSWindow *OSCreateWindow(size_t width, size_t height)`
 
-Create a new window of a given `width` and `height`. `window` will be filled with the `handle` to the window and its `surface`.
+Create a new window of a given `width` and `height`.
 
 ### OSUpdateWindow
 `OSError OSUpdateWindow(OSWindow *window)`
 
 Copy the changed regions of the window's surface to the screen.
+
+### OSCreateControl
+`OSControl *OSCreateControl(OSControlType type)`
+
+### OSAddControl
+`OSError OSAddControl(OSWindow *window, OSControl *control, int x, int y)`
+
+### OSProcessGUIMessage
+`OSError OSProcessGUIMessage(OSMessage *message)`
+
+### OSDisableControl
+`void OSDisableControl(OSControl *control, bool disabled)`
 
 ## Heap
 
@@ -119,6 +148,9 @@ Allocate `size` bytes on the process's heap. Currently this function is not thre
 `void OSHeapFree(void *address)`
 
 Free a block of memory from the heap, starting at `address`. If `address` is NULL the function returns immediately.
+
+## Math
+Currently the C functions `fabs`, `abs`, `ifloor`, `iceil`, and `sqrt` are available.
 
 ## Miscellaneous
 
