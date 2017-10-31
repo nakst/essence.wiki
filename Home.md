@@ -12,4 +12,4 @@ First you need to make a GCC cross compiler. Make sure you have all the normal d
 
 Next, download this project's source. Rename the file `partition_table` to `drive`. This file will automatically be resized when it is formatted by the build script.
 
-You should now be able to run the `build.sh` file to build the operating system. If everything succeeds, you can then use the drive in an emulator such as Qemu, or trying running one of the several `test` scripts.
+You should now be able to run the `build.sh` file to build the operating system. If everything succeeds, you can then use the drive in an emulator such as Qemu, or try running one of the several `test` scripts.
