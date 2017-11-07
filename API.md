@@ -69,6 +69,20 @@ Free a block of memory allocated with `OSAllocate`. Returns with an error if the
 ### OSMapSharedMemory
 `void *OSMapSharedMemory(OSHandle sharedMemoryRegion, uintptr_t offset, size_t)`
 
+## File I/O
+
+### OSReadEntireFile
+`void *OSReadEntireFile(const char *path, size_t pathLength, size_t *fileSize)`
+Read all of a file into a heap-allocated buffer. `fileSize` will contain the size of the file. If the file cannot be accessed or does not exist, the return value will be `nullptr`. When the buffer is no longer needed, it can be freed using `OSHeapFree`.
+
+### OSOpenFile
+`OSError OSOpenFile(char *path, size_t pathLength, uint64_t flags, OSFileInformation *information)`
+Opens or creates a file from the virtual filesystem, returning a handle to access the file. The `path` should be a UTF-8 string of length `pathLength`. `information` will contain the `handle` to access the file in further system calls (close with `OSCloseHandle`), the `size` of the file, and a unique `identifier` that can be used to identify the file. `flags` should contain a group of flags `or`ed together. The available flags are `OS_OPEN_FILE_ACCESS_READ` (indicates the handle will be used to read from the file), `OS_OPEN_FILE_ACCESS_WRITE` (indicates the handle will be used to write to the file), `OS_OPEN_FILE_ACCESS_RESIZE` (indicates the handle will be used to resize file), `OS_OPEN_FILE_ACCESS_DELETE` (indicates the handle will be used to delete, move or rename the file), `OS_OPEN_FILE_EXCLUSIVE_READ` (indicates the file should only be read through this handle), `OS_OPEN_FILE_EXCLUSIVE_WRITE` (indicates the file should only be written through this handle), `OS_OPEN_FILE_EXCLUSIVE_RESIZE` (indicates the file should only be resized through this handle), `OS_OPEN_FILE_EXCLUSIVE_DELETE` (indicates the file should only be moved, renamed or deleted through this handle), `OS_OPEN_FILE_TRUNCATE_IF_FOUND` (indicates the file should be resized to 0 bytes if it already exists; you must also pass the `OS_OPEN_FILE_ACCESS_RESIZE` flag to use this option), `OS_OPEN_FILE_FAIL_IF_FOUND` (fail if the file already exists) and `OS_OPEN_FILE_FAIL_IF_NOT_FOUND` (fail if the file does not already exist).
+
+### OSReadFileSync
+`OSError OSReadFileSync(OSHandle file, uint64_t offset, size_t size, void *buffer)`
+Read from a file synchronously. The procedure will not return until all the data has been copied into the `buffer`. `offset` and `size` specify the offset into the file and the amount of data that should be read respectively. Both are given in bytes. `file` is the file handle, which is found as the `handle` field in the `OSFileInformation` structure returned from `OSOpenFile`. The file must have been opened with the `OS_OPEN_FILE_ACCESS_READ` flag to use this procedure.
+
 ## Graphics
 
 ### OSCreateSurface
