@@ -5,10 +5,13 @@
 ## Building
 To make a program for the operating system, you'll first want to setup a compile script as shown in compile.sh for the test program. You'll need to link with the `libos.a` library (this will eventually become a dynamically linked library). In the source file you are compiling, include the header `api/os.h`.
 
-## Common Behaviour
+## Error Handling
 
-### Errors
-Most functions return OSError. If this value is OS_SUCCESS, the function succeeded, otherwise it failed. You can see the error types in `api/os.h`.
+### Non-fatal Errors
+Some functions return OSError. If the value is greater than or equal to `-1`, then the function succeeded. This value is usually `OS_SUCCESS`. Otherwise, it will be an error code. You can see all the non-fatal error codes in the file `api/os.h`.
+
+### Fatal Errors
+Misuse of the API can generate fatal errors. For example, passing a handle to a function that was previously closed with `OSCloseHandle` will generate the `OS_FATAL_ERROR_INVALID_HANDLE` error. Some processor exceptions, such as division by zero, also cause fatal errors. These will be handled by the debugger that is attached to the process (by default this is the `Desktop` process).
 
 ## Core
 
@@ -16,6 +19,11 @@ Most functions return OSError. If this value is OS_SUCCESS, the function succeed
 `void OSPrint(const char *format, ...)`
 
 Format and print a message. Formats according to the rules described in the `OSFormatString` section.
+
+### OSPrintDirect
+`void OSPrintDirect(char *string, size_t stringLength)`
+
+Directly print to the console.
 
 ### OSCreateProcess
 `OSError OSCreateProcess(const char *executablePath, size_t executablePathLength, OSProcessInformation *information, void *argument)`
