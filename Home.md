@@ -7,3 +7,9 @@ First you need to make a GCC cross compiler. Make sure you have all the normal d
 Next, download this project's source. Rename the file `partition_table` to `drive`. This file will automatically be resized when it is formatted by the build script. Compile the build system - `util/build.cpp`.
 
 You can now run the build system, using the different commands to build and test the operating system in different configurations. 
+
+## Documentation
+
+*Warning: This is a work in progress and may be out of date as the API is still evolving.*
+
+[Essence Documentation](https://nakst.github.io/essence_documentation/)
