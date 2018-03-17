@@ -1,4 +1,4 @@
-# **Essence** - My Operating System
+# **Essence** - An Operating System
 
 ## Building
 
