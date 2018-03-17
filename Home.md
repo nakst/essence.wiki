@@ -6,15 +6,16 @@ Download this project's source.
 
     git clone https://github.com/nakst/essence.git
 
-Compile the build system.
+Compile and run the build system.
 
     gcc -o build util/build.cpp
-
-Run the build system.
-
     ./build
 
 You will be prompted to build a cross compiler. Select a suitable installation directory; it will be automatically added to your `PATH` variable in `~/.bashrc`. Specify it as a full path (i.e. start it with `/`).
+
+Once built, reload `~/.bashrc`.
+
+    source ~/.bashrc
 
 You can then run the build system again to build the operating system, and test it in an emulator. If you have Qemu installed, try the command `t2`.
 
