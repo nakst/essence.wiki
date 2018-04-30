@@ -1,5 +1,9 @@
 # **Essence** - An Operating System
 
+## Discussion
+
+Visit https://essence.handmade.network/forums.
+
 ## Building
 
 Download this project's source. 
