@@ -13,6 +13,8 @@ Compile and run the build system.
 
 Follow the on-screen instructions to build a cross compiler.
 
+**Warning: This software is still in development. Expect bugs.**
+
 You can then run the build system again to build the operating system, and test it in an emulator. If you have Qemu installed, try the command `t2`.
 
 ## Documentation
