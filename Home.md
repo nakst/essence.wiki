@@ -12,7 +12,7 @@ Download this project's source.
 
 Compile and run the build system.
 
-    gcc -o build util/build.cpp
+    gcc -o build -g util/build.cpp -Wall -std=c++11
     ./build
 
 Follow the on-screen instructions to build a cross compiler.
